@@ -1,0 +1,339 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1022" viewBox="0 0 1760 1022" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1760" height="1022" fill="#ffffff"/>
+<text x="30" y="40" font-size="22" fill="#111" text-anchor="start" font-weight="bold">VU Meter Stereo — schema elettronica (millefori 70×50 + pulsanti + microfoni)</text>
+<text x="30" y="64" font-size="13" fill="#444" text-anchor="start">Schema a blocchi: ESP32 DevKit WROOM-32D → 74AHCT125 → pannelli; PCM1808 (ingresso RCA); 2× INMP441; 3 pulsanti. Le etichette colorate sono reti comuni (stessa rete = stesso filo).</text>
+<rect x="30" y="78" width="26" height="6" rx="2" fill="#d22222"/>
+<text x="62" y="86" font-size="12" fill="#333" text-anchor="start">+5 V</text>
+<rect x="102.0" y="78" width="26" height="6" rx="2" fill="#111111"/>
+<text x="134.0" y="86" font-size="12" fill="#333" text-anchor="start">GND</text>
+<rect x="167.0" y="78" width="26" height="6" rx="2" fill="#ff8c1a"/>
+<text x="199.0" y="86" font-size="12" fill="#333" text-anchor="start">3,3 V</text>
+<rect x="246.0" y="78" width="26" height="6" rx="2" fill="#1f9e4a"/>
+<text x="278.0" y="86" font-size="12" fill="#333" text-anchor="start">dati LED</text>
+<rect x="346.0" y="78" width="26" height="6" rx="2" fill="#1f5fd1"/>
+<text x="378.0" y="86" font-size="12" fill="#333" text-anchor="start">I2S PCM1808</text>
+<rect x="467.0" y="78" width="26" height="6" rx="2" fill="#8e44ad"/>
+<text x="499.0" y="86" font-size="12" fill="#333" text-anchor="start">I2S microfoni</text>
+<rect x="602.0" y="78" width="26" height="6" rx="2" fill="#c99a00"/>
+<text x="634.0" y="86" font-size="12" fill="#333" text-anchor="start">pulsanti</text>
+<rect x="702.0" y="78" width="26" height="6" rx="2" fill="#16a085"/>
+<text x="734.0" y="86" font-size="12" fill="#333" text-anchor="start">audio analogico (RCA)</text>
+<rect x="70" y="120" width="260" height="700" rx="7" fill="#eef3fb" stroke="#1f3a6e" stroke-width="1.6"/>
+<text x="200.0" y="140" font-size="13.5" fill="#1f3a6e" text-anchor="middle" font-weight="bold">ESP32 DevKit WROOM-32D</text>
+<text x="200.0" y="156" font-size="10.5" fill="#555" text-anchor="middle">(HW-394, 30 pin, su strip femmina)</text>
+<circle cx="330" cy="170" r="4.5" fill="#1f3a6e"/>
+<text x="320" y="174" font-size="12" fill="#111" text-anchor="end">GPIO16</text>
+<text x="268.8" y="174" font-size="10.5" fill="#666" text-anchor="end">pannello 1</text>
+<circle cx="330" cy="200" r="4.5" fill="#1f3a6e"/>
+<text x="320" y="204" font-size="12" fill="#111" text-anchor="end">GPIO17</text>
+<text x="268.8" y="204" font-size="10.5" fill="#666" text-anchor="end">pannello 2</text>
+<circle cx="330" cy="230" r="4.5" fill="#1f3a6e"/>
+<text x="320" y="234" font-size="12" fill="#111" text-anchor="end">GPIO18</text>
+<text x="268.8" y="234" font-size="10.5" fill="#666" text-anchor="end">pannello 3</text>
+<circle cx="330" cy="260" r="4.5" fill="#1f3a6e"/>
+<text x="320" y="264" font-size="12" fill="#111" text-anchor="end">GPIO19</text>
+<text x="268.8" y="264" font-size="10.5" fill="#666" text-anchor="end">pannello 4</text>
+<circle cx="330" cy="350" r="4.5" fill="#1f3a6e"/>
+<text x="320" y="354" font-size="12" fill="#111" text-anchor="end">GPIO0</text>
+<text x="276.0" y="354" font-size="10.5" fill="#666" text-anchor="end">MCLK 12,288 MHz</text>
+<circle cx="330" cy="380" r="4.5" fill="#1f3a6e"/>
+<text x="320" y="384" font-size="12" fill="#111" text-anchor="end">GPIO26</text>
+<text x="268.8" y="384" font-size="10.5" fill="#666" text-anchor="end">BCK</text>
+<circle cx="330" cy="410" r="4.5" fill="#1f3a6e"/>
+<text x="320" y="414" font-size="12" fill="#111" text-anchor="end">GPIO25</text>
+<text x="268.8" y="414" font-size="10.5" fill="#666" text-anchor="end">LRCK</text>
+<circle cx="330" cy="440" r="4.5" fill="#1f3a6e"/>
+<text x="320" y="444" font-size="12" fill="#111" text-anchor="end">GPIO33</text>
+<text x="268.8" y="444" font-size="10.5" fill="#666" text-anchor="end">DOUT (ingresso)</text>
+<circle cx="330" cy="500" r="4.5" fill="#1f3a6e"/>
+<text x="320" y="504" font-size="12" fill="#111" text-anchor="end">GPIO14</text>
+<text x="268.8" y="504" font-size="10.5" fill="#666" text-anchor="end">SCK</text>
+<circle cx="330" cy="530" r="4.5" fill="#1f3a6e"/>
+<text x="320" y="534" font-size="12" fill="#111" text-anchor="end">GPIO13</text>
+<text x="268.8" y="534" font-size="10.5" fill="#666" text-anchor="end">WS</text>
+<circle cx="330" cy="560" r="4.5" fill="#1f3a6e"/>
+<text x="320" y="564" font-size="12" fill="#111" text-anchor="end">GPIO4</text>
+<text x="276.0" y="564" font-size="10.5" fill="#666" text-anchor="end">SD (ingresso)</text>
+<circle cx="330" cy="630" r="4.5" fill="#1f3a6e"/>
+<text x="320" y="634" font-size="12" fill="#111" text-anchor="end">GPIO32</text>
+<text x="268.8" y="634" font-size="10.5" fill="#666" text-anchor="end">P1 MODO</text>
+<circle cx="330" cy="660" r="4.5" fill="#1f3a6e"/>
+<text x="320" y="664" font-size="12" fill="#111" text-anchor="end">GPIO27</text>
+<text x="268.8" y="664" font-size="10.5" fill="#666" text-anchor="end">P2 TEMA</text>
+<circle cx="330" cy="690" r="4.5" fill="#1f3a6e"/>
+<text x="320" y="694" font-size="12" fill="#111" text-anchor="end">GPIO23</text>
+<text x="268.8" y="694" font-size="10.5" fill="#666" text-anchor="end">P3 SORG</text>
+<text x="84" y="300" font-size="10.5" fill="#1f9e4a" text-anchor="start" font-style="italic">RMT, una linea per pannello</text>
+<text x="84" y="325" font-size="10.5" fill="#1f5fd1" text-anchor="start" font-style="italic">I2S0 (PCM1808, master)</text>
+<text x="84" y="478" font-size="10.5" fill="#8e44ad" text-anchor="start" font-style="italic">I2S1 (microfoni)</text>
+<text x="84" y="605" font-size="10.5" fill="#c99a00" text-anchor="start" font-style="italic">INPUT_PULLUP, verso GND</text>
+<circle cx="70" cy="750" r="4.5" fill="#1f3a6e"/>
+<text x="80" y="754" font-size="12" fill="#111" text-anchor="start">5V (VIN)</text>
+<polyline points="70,750 40,750" fill="none" stroke="#d22222" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="5.5" y="740" width="34.5" height="20" rx="4" fill="#d22222"/>
+<text x="22.75" y="754.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">+5V</text>
+<circle cx="70" cy="780" r="4.5" fill="#1f3a6e"/>
+<text x="80" y="784" font-size="12" fill="#111" text-anchor="start">3V3</text>
+<polyline points="70,780 40,780" fill="none" stroke="#ff8c1a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="5.5" y="770" width="34.5" height="20" rx="4" fill="#ff8c1a"/>
+<text x="22.75" y="784.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">3V3</text>
+<circle cx="70" cy="810" r="4.5" fill="#1f3a6e"/>
+<text x="80" y="814" font-size="12" fill="#111" text-anchor="start">GND</text>
+<polyline points="70,810 40,810" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="5.5" y="800" width="34.5" height="20" rx="4" fill="#111111"/>
+<text x="22.75" y="814.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">GND</text>
+<text x="84" y="735" font-size="10.5" fill="#666" text-anchor="start" font-style="italic">alimentazione dal Wago 5 V</text>
+<rect x="520" y="110" width="200" height="190" rx="7" fill="#eef3fb" stroke="#1f3a6e" stroke-width="1.6"/>
+<text x="620.0" y="130" font-size="13.5" fill="#1f3a6e" text-anchor="middle" font-weight="bold">74AHCT125</text>
+<text x="620.0" y="146" font-size="10.5" fill="#555" text-anchor="middle">(DIP-14 su zoccolo, 3,3 → 5 V)</text>
+<circle cx="520" cy="170" r="4.5" fill="#1f3a6e"/>
+<text x="530" y="174" font-size="12" fill="#111" text-anchor="start">2 · 1A</text>
+<circle cx="720" cy="170" r="4.5" fill="#1f3a6e"/>
+<text x="710" y="174" font-size="12" fill="#111" text-anchor="end">1Y · 3</text>
+<polyline points="330,170 520,170" fill="none" stroke="#1f9e4a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="520" cy="200" r="4.5" fill="#1f3a6e"/>
+<text x="530" y="204" font-size="12" fill="#111" text-anchor="start">5 · 2A</text>
+<circle cx="720" cy="200" r="4.5" fill="#1f3a6e"/>
+<text x="710" y="204" font-size="12" fill="#111" text-anchor="end">2Y · 6</text>
+<polyline points="330,200 520,200" fill="none" stroke="#1f9e4a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="520" cy="230" r="4.5" fill="#1f3a6e"/>
+<text x="530" y="234" font-size="12" fill="#111" text-anchor="start">9 · 3A</text>
+<circle cx="720" cy="230" r="4.5" fill="#1f3a6e"/>
+<text x="710" y="234" font-size="12" fill="#111" text-anchor="end">3Y · 8</text>
+<polyline points="330,230 520,230" fill="none" stroke="#1f9e4a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="520" cy="260" r="4.5" fill="#1f3a6e"/>
+<text x="530" y="264" font-size="12" fill="#111" text-anchor="start">12 · 4A</text>
+<circle cx="720" cy="260" r="4.5" fill="#1f3a6e"/>
+<text x="710" y="264" font-size="12" fill="#111" text-anchor="end">4Y · 11</text>
+<polyline points="330,260 520,260" fill="none" stroke="#1f9e4a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="560" cy="300" r="4.5" fill="#1f3a6e"/><circle cx="620" cy="300" r="4.5" fill="#1f3a6e"/><circle cx="680" cy="300" r="4.5" fill="#1f3a6e"/>
+<text x="560" y="292" font-size="10.5" fill="#333" text-anchor="middle">14</text>
+<text x="620" y="292" font-size="10.5" fill="#333" text-anchor="middle">7</text>
+<text x="680" y="292" font-size="10.5" fill="#333" text-anchor="middle">1,4,10,13</text>
+<polyline points="560,300 560,312" fill="none" stroke="#d22222" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="620,300 620,312" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="680,300 680,312" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="542.75" y="312" width="34.5" height="20" rx="4" fill="#d22222"/>
+<text x="560" y="326.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">+5V</text>
+<rect x="602.75" y="312" width="34.5" height="20" rx="4" fill="#111111"/>
+<text x="620" y="326.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">GND</text>
+<rect x="662.75" y="312" width="34.5" height="20" rx="4" fill="#111111"/>
+<text x="680" y="326.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">GND</text>
+<rect x="900" y="110" width="250" height="190" rx="7" fill="#eaf6ee" stroke="#1b5e20" stroke-width="1.6"/>
+<text x="1025.0" y="130" font-size="13.5" fill="#1b5e20" text-anchor="middle" font-weight="bold">Pannelli WS2812B 8×8</text>
+<text x="1025.0" y="146" font-size="10.5" fill="#555" text-anchor="middle">(4 linee separate, DOUT non collegati)</text>
+<polyline points="720,170 900,170" fill="none" stroke="#1f9e4a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="782" y="163" width="36" height="14" rx="5" fill="#e9d29a" stroke="#7a5a20"/>
+<text x="800" y="159" font-size="11" fill="#7a5a20" text-anchor="middle">330 Ω</text>
+<circle cx="900" cy="170" r="4.5" fill="#1b5e20"/>
+<text x="910" y="174" font-size="12" fill="#111" text-anchor="start">DIN pannello 1</text>
+<polyline points="720,200 900,200" fill="none" stroke="#1f9e4a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="782" y="193" width="36" height="14" rx="5" fill="#e9d29a" stroke="#7a5a20"/>
+<text x="800" y="189" font-size="11" fill="#7a5a20" text-anchor="middle">330 Ω</text>
+<circle cx="900" cy="200" r="4.5" fill="#1b5e20"/>
+<text x="910" y="204" font-size="12" fill="#111" text-anchor="start">DIN pannello 2</text>
+<polyline points="720,230 900,230" fill="none" stroke="#1f9e4a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="782" y="223" width="36" height="14" rx="5" fill="#e9d29a" stroke="#7a5a20"/>
+<text x="800" y="219" font-size="11" fill="#7a5a20" text-anchor="middle">330 Ω</text>
+<circle cx="900" cy="230" r="4.5" fill="#1b5e20"/>
+<text x="910" y="234" font-size="12" fill="#111" text-anchor="start">DIN pannello 3</text>
+<polyline points="720,260 900,260" fill="none" stroke="#1f9e4a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="782" y="253" width="36" height="14" rx="5" fill="#e9d29a" stroke="#7a5a20"/>
+<text x="800" y="249" font-size="11" fill="#7a5a20" text-anchor="middle">330 Ω</text>
+<circle cx="900" cy="260" r="4.5" fill="#1b5e20"/>
+<text x="910" y="264" font-size="12" fill="#111" text-anchor="start">DIN pannello 4</text>
+<text x="910" y="280" font-size="10.5" fill="#555" text-anchor="start">5 V e GND: coppia dal Wago</text>
+<text x="910" y="294" font-size="10.5" fill="#555" text-anchor="start">(vedi schema alimentazione)</text>
+<rect x="900" y="310" width="250" height="300" rx="7" fill="#eef3fb" stroke="#1f5fd1" stroke-width="1.6"/>
+<text x="1025.0" y="330" font-size="13.5" fill="#1f5fd1" text-anchor="middle" font-weight="bold">PCM1808 (ADC I2S)</text>
+<text x="1025.0" y="602" font-size="10.5" fill="#555" text-anchor="middle">(modulo, slave: clock dall'ESP32)</text>
+<circle cx="900" cy="350" r="4.5" fill="#1f5fd1"/>
+<text x="910" y="354" font-size="12" fill="#111" text-anchor="start">SCKI (MCLK)</text>
+<polyline points="330,350 900,350" fill="none" stroke="#1f5fd1" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="900" cy="380" r="4.5" fill="#1f5fd1"/>
+<text x="910" y="384" font-size="12" fill="#111" text-anchor="start">BCK</text>
+<polyline points="330,380 900,380" fill="none" stroke="#1f5fd1" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="900" cy="410" r="4.5" fill="#1f5fd1"/>
+<text x="910" y="414" font-size="12" fill="#111" text-anchor="start">LRCK</text>
+<polyline points="330,410 900,410" fill="none" stroke="#1f5fd1" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="900" cy="440" r="4.5" fill="#1f5fd1"/>
+<text x="910" y="444" font-size="12" fill="#111" text-anchor="start">DOUT</text>
+<polyline points="330,440 900,440" fill="none" stroke="#1f5fd1" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="420" y="342" font-size="10.5" fill="#1f5fd1" text-anchor="start" font-style="italic">filo MCLK corto (&lt; 5 cm)</text>
+<circle cx="900" cy="470" r="4.5" fill="#1f5fd1"/>
+<text x="910" y="474" font-size="12" fill="#111" text-anchor="start">FMT</text>
+<polyline points="900,470 870,470" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="835.5" y="460" width="34.5" height="20" rx="4" fill="#111111"/>
+<text x="852.75" y="474.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">GND</text>
+<circle cx="900" cy="500" r="4.5" fill="#1f5fd1"/>
+<text x="910" y="504" font-size="12" fill="#111" text-anchor="start">MD0</text>
+<polyline points="900,500 870,500" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="835.5" y="490" width="34.5" height="20" rx="4" fill="#111111"/>
+<text x="852.75" y="504.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">GND</text>
+<circle cx="900" cy="530" r="4.5" fill="#1f5fd1"/>
+<text x="910" y="534" font-size="12" fill="#111" text-anchor="start">MD1</text>
+<polyline points="900,530 870,530" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="835.5" y="520" width="34.5" height="20" rx="4" fill="#111111"/>
+<text x="852.75" y="534.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">GND</text>
+<text x="960" y="470" font-size="10" fill="#666" text-anchor="start">formato I2S</text>
+<text x="960" y="515" font-size="10" fill="#666" text-anchor="start">modo slave</text>
+<circle cx="1150" cy="560" r="4.5" fill="#1f5fd1"/>
+<text x="1140" y="564" font-size="12" fill="#111" text-anchor="end">VCC (+5 V analogica)</text>
+<polyline points="1150,560 1180,560" fill="none" stroke="#d22222" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1180" y="550" width="34.5" height="20" rx="4" fill="#d22222"/>
+<text x="1197.25" y="564.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">+5V</text>
+<circle cx="1150" cy="585" r="4.5" fill="#1f5fd1"/>
+<text x="1140" y="589" font-size="12" fill="#111" text-anchor="end">VDD (3,3 V digitale)</text>
+<polyline points="1150,585 1180,585" fill="none" stroke="#ff8c1a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1180" y="575" width="34.5" height="20" rx="4" fill="#ff8c1a"/>
+<text x="1197.25" y="589.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">3V3</text>
+<circle cx="1150" cy="460" r="4.5" fill="#1f5fd1"/>
+<text x="1140" y="464" font-size="12" fill="#111" text-anchor="end">AGND / GND</text>
+<polyline points="1150,460 1180,460" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1180" y="450" width="34.5" height="20" rx="4" fill="#111111"/>
+<text x="1197.25" y="464.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">GND</text>
+<text x="1140" y="600" font-size="10" fill="#111" text-anchor="start"></text>
+<circle cx="1150" cy="360" r="4.5" fill="#1f5fd1"/>
+<text x="1140" y="364" font-size="12" fill="#111" text-anchor="end">VINL</text>
+<circle cx="1150" cy="410" r="4.5" fill="#1f5fd1"/>
+<text x="1140" y="414" font-size="12" fill="#111" text-anchor="end">VINR</text>
+<rect x="1590" y="296" width="150" height="160" rx="7" fill="#f3f3f3" stroke="#555" stroke-width="1.6"/>
+<text x="1665.0" y="316" font-size="13.5" fill="#555" text-anchor="middle" font-weight="bold">Presa RCA doppia</text>
+<text x="1665" y="330" font-size="10.5" fill="#555" text-anchor="middle">(sul retro,</text>
+<text x="1665" y="344" font-size="10.5" fill="#555" text-anchor="middle">cavetto schermato)</text>
+<polyline points="1150,360 1590,360" fill="none" stroke="#16a085" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1402" y="353" width="36" height="14" rx="5" fill="#e9d29a" stroke="#7a5a20"/>
+<text x="1420" y="349" font-size="11" fill="#7a5a20" text-anchor="middle">15 kΩ</text>
+<circle cx="1240" cy="360" r="4.5" fill="#16a085"/>
+<polyline points="1240,360 1240,340" fill="none" stroke="#16a085" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1233" y="304" width="14" height="36" rx="5" fill="#e9d29a" stroke="#7a5a20"/>
+<text x="1252" y="326" font-size="11" fill="#7a5a20" text-anchor="start">10 kΩ</text>
+<polyline points="1240,304 1240,290" fill="none" stroke="#555555" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1240,290 1240,290" fill="none" stroke="#555555" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1240" y="280" width="42.0" height="20" rx="4" fill="#555555"/>
+<text x="1261.0" y="294.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">AGND</text>
+<polyline points="1150,410 1590,410" fill="none" stroke="#16a085" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1402" y="403" width="36" height="14" rx="5" fill="#e9d29a" stroke="#7a5a20"/>
+<text x="1420" y="399" font-size="11" fill="#7a5a20" text-anchor="middle">15 kΩ</text>
+<circle cx="1300" cy="410" r="4.5" fill="#16a085"/>
+<polyline points="1300,410 1300,430" fill="none" stroke="#16a085" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1293" y="430" width="14" height="36" rx="5" fill="#e9d29a" stroke="#7a5a20"/>
+<text x="1312" y="452" font-size="11" fill="#7a5a20" text-anchor="start">10 kΩ</text>
+<polyline points="1300,466 1300,480" fill="none" stroke="#555555" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1300,480 1300,480" fill="none" stroke="#555555" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1300" y="470" width="42.0" height="20" rx="4" fill="#555555"/>
+<text x="1321.0" y="484.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">AGND</text>
+<circle cx="1590" cy="360" r="4.5" fill="#555"/>
+<text x="1600" y="364" font-size="12" fill="#111" text-anchor="start">L (centrale)</text>
+<circle cx="1590" cy="410" r="4.5" fill="#555"/>
+<text x="1600" y="414" font-size="12" fill="#111" text-anchor="start">R (centrale)</text>
+<circle cx="1590" cy="438" r="4.5" fill="#555"/>
+<text x="1600" y="442" font-size="12" fill="#111" text-anchor="start">massa / schermo</text>
+<polyline points="1590,438 1560,438 1560,500" fill="none" stroke="#555555" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1560,500 1560,500" fill="none" stroke="#555555" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1560" y="490" width="42.0" height="20" rx="4" fill="#555555"/>
+<text x="1581.0" y="504.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">AGND</text>
+<text x="1270" y="540" font-size="11" fill="#16a085" text-anchor="start">Partitore per canale: 15 kΩ in serie + 10 kΩ verso AGND → ×0,4</text>
+<text x="1270" y="558" font-size="11" fill="#16a085" text-anchor="start">(2,1 Vrms del DAC ES9023 → 0,84 Vrms, sotto il fondo scala del PCM1808)</text>
+<text x="1270" y="576" font-size="11" fill="#555" text-anchor="start">AGND = GND del PCM1808; schermo collegato solo dal lato millefori.</text>
+<rect x="520" y="452" width="240" height="150" rx="7" fill="#f5eefa" stroke="#8e44ad" stroke-width="1.6"/>
+<text x="640.0" y="472" font-size="13.5" fill="#8e44ad" text-anchor="middle" font-weight="bold"></text>
+<text x="640.0" y="476" font-size="13.5" fill="#8e44ad" text-anchor="middle" font-weight="bold">INMP441 ×2</text>
+<circle cx="520" cy="500" r="4.5" fill="#8e44ad"/>
+<text x="530" y="504" font-size="12" fill="#111" text-anchor="start">SCK</text>
+<polyline points="330,500 520,500" fill="none" stroke="#8e44ad" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="520" cy="530" r="4.5" fill="#8e44ad"/>
+<text x="530" y="534" font-size="12" fill="#111" text-anchor="start">WS</text>
+<polyline points="330,530 520,530" fill="none" stroke="#8e44ad" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="520" cy="560" r="4.5" fill="#8e44ad"/>
+<text x="530" y="564" font-size="12" fill="#111" text-anchor="start">SD</text>
+<polyline points="330,560 520,560" fill="none" stroke="#8e44ad" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="760" cy="500" r="4.5" fill="#8e44ad"/>
+<text x="750" y="504" font-size="12" fill="#111" text-anchor="end">VDD</text>
+<polyline points="760,500 790,500" fill="none" stroke="#ff8c1a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="790" y="490" width="34.5" height="20" rx="4" fill="#ff8c1a"/>
+<text x="807.25" y="504.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">3V3</text>
+<circle cx="760" cy="530" r="4.5" fill="#8e44ad"/>
+<text x="750" y="534" font-size="12" fill="#111" text-anchor="end">GND</text>
+<polyline points="760,530 790,530" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="790" y="520" width="34.5" height="20" rx="4" fill="#111111"/>
+<text x="807.25" y="534.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">GND</text>
+<text x="532" y="578" font-size="10.5" fill="#8e44ad" text-anchor="start">L/R: sinistro a GND, destro a 3,3 V</text>
+<text x="532" y="594" font-size="10.5" fill="#555" text-anchor="start">(in parallelo, vedi schema_microfoni)</text>
+<rect x="520" y="612" width="240" height="158" rx="7" fill="#fdf8e4" stroke="#8a6d00" stroke-width="1.6"/>
+<text x="640.0" y="632" font-size="13.5" fill="#8a6d00" text-anchor="middle" font-weight="bold"></text>
+<polyline points="330,630 590,630" fill="none" stroke="#c99a00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="528" y="624" font-size="10.5" fill="#8a6d00" text-anchor="start" font-weight="bold">P1 MODO</text>
+<polyline points="610,630 622,630" fill="none" stroke="#c99a00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="642,630 654,630" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="622" y1="630" x2="641" y2="620" stroke="#222" stroke-width="2.4"/>
+<line x1="632" y1="616" x2="632" y2="624" stroke="#222" stroke-width="2"/>
+<circle cx="622" cy="630" r="2.5" fill="#222"/><circle cx="642" cy="630" r="2.5" fill="#222"/>
+<polyline points="590,630 610,630" fill="none" stroke="#c99a00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="654,630 704,630" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="704" y="620" width="34.5" height="20" rx="4" fill="#111111"/>
+<text x="721.25" y="634.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">GND</text>
+<polyline points="330,660 590,660" fill="none" stroke="#c99a00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="528" y="654" font-size="10.5" fill="#8a6d00" text-anchor="start" font-weight="bold">P2 TEMA</text>
+<polyline points="610,660 622,660" fill="none" stroke="#c99a00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="642,660 654,660" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="622" y1="660" x2="641" y2="650" stroke="#222" stroke-width="2.4"/>
+<line x1="632" y1="646" x2="632" y2="654" stroke="#222" stroke-width="2"/>
+<circle cx="622" cy="660" r="2.5" fill="#222"/><circle cx="642" cy="660" r="2.5" fill="#222"/>
+<polyline points="590,660 610,660" fill="none" stroke="#c99a00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="654,660 704,660" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="704" y="650" width="34.5" height="20" rx="4" fill="#111111"/>
+<text x="721.25" y="664.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">GND</text>
+<polyline points="330,690 590,690" fill="none" stroke="#c99a00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="528" y="684" font-size="10.5" fill="#8a6d00" text-anchor="start" font-weight="bold">P3 SORG</text>
+<polyline points="610,690 622,690" fill="none" stroke="#c99a00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="642,690 654,690" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="622" y1="690" x2="641" y2="680" stroke="#222" stroke-width="2.4"/>
+<line x1="632" y1="676" x2="632" y2="684" stroke="#222" stroke-width="2"/>
+<circle cx="622" cy="690" r="2.5" fill="#222"/><circle cx="642" cy="690" r="2.5" fill="#222"/>
+<polyline points="590,690 610,690" fill="none" stroke="#c99a00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="654,690 704,690" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="704" y="680" width="34.5" height="20" rx="4" fill="#111111"/>
+<text x="721.25" y="694.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">GND</text>
+<text x="640.0" y="722" font-size="13.5" fill="#8a6d00" text-anchor="middle" font-weight="bold">Pulsanti 12×12</text>
+<text x="640.0" y="738" font-size="10.5" fill="#555" text-anchor="middle">(millefori 70×22 sotto il cielo)</text>
+<text x="640.0" y="758" font-size="10" fill="#666" text-anchor="middle">nessuna resistenza: pull-up interne</text>
+<rect x="900" y="640" width="250" height="160" rx="7" fill="#f6f6f6" stroke="#555" stroke-width="1.6"/>
+<text x="1025.0" y="660" font-size="13.5" fill="#555" text-anchor="middle" font-weight="bold">Disaccoppiamento</text>
+<text x="1025.0" y="676" font-size="10.5" fill="#555" text-anchor="middle">(sulla millefori, vicino ai pin)</text>
+<polyline points="950,698 950,715" fill="none" stroke="#d22222" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="950,725 950,742" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="939" y1="715" x2="961" y2="715" stroke="#222" stroke-width="3"/>
+<path d="M939,727 Q950,721 961,727" fill="none" stroke="#222" stroke-width="3"/>
+<text x="934" y="712" font-size="12" fill="#222" text-anchor="start" font-weight="bold">+</text>
+<text x="950" y="770" font-size="10.5" fill="#333" text-anchor="middle">100 nF</text>
+<text x="950" y="785" font-size="10" fill="#666" text-anchor="middle">74AHCT125</text>
+<polyline points="1025,698 1025,715" fill="none" stroke="#d22222" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1025,725 1025,742" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1014" y1="715" x2="1036" y2="715" stroke="#222" stroke-width="3"/>
+<path d="M1014,727 Q1025,721 1036,727" fill="none" stroke="#222" stroke-width="3"/>
+<text x="1009" y="712" font-size="12" fill="#222" text-anchor="start" font-weight="bold">+</text>
+<text x="1025" y="770" font-size="10.5" fill="#333" text-anchor="middle">100 nF</text>
+<text x="1025" y="785" font-size="10" fill="#666" text-anchor="middle">PCM 5 V</text>
+<polyline points="1100,698 1100,715" fill="none" stroke="#ff8c1a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1100,725 1100,742" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1089" y1="715" x2="1111" y2="715" stroke="#222" stroke-width="3"/>
+<path d="M1089,727 Q1100,721 1111,727" fill="none" stroke="#222" stroke-width="3"/>
+<text x="1084" y="712" font-size="12" fill="#222" text-anchor="start" font-weight="bold">+</text>
+<text x="1100" y="770" font-size="10.5" fill="#333" text-anchor="middle">100 nF</text>
+<text x="1100" y="785" font-size="10" fill="#666" text-anchor="middle">PCM 3,3 V</text>
+<rect x="1210" y="640" width="530" height="160" rx="7" fill="#ffffff" stroke="#555" stroke-width="1.6"/>
+<text x="1475.0" y="660" font-size="13.5" fill="#555" text-anchor="middle" font-weight="bold">Connettori della millefori 70×50</text>
+<text x="1226" y="690" font-size="11.5" fill="#333" text-anchor="start">• bordo anteriore: 4 × 3 poli LED (DIN / 5 V / GND) → pannelli 1-4</text>
+<text x="1226" y="712" font-size="11.5" fill="#333" text-anchor="start">• bordo destro: 5 poli microfoni (SCK, WS, SD, 3V3, GND)</text>
+<text x="1226" y="734" font-size="11.5" fill="#333" text-anchor="start">• bordo destro: 4 poli pulsanti (P1, P2, P3, GND)</text>
+<text x="1226" y="756" font-size="11.5" fill="#333" text-anchor="start">• morsetto a vite: +5 V / GND dal Wago</text>
+<text x="1226" y="778" font-size="11.5" fill="#333" text-anchor="start">• cavetto schermato: RCA → partitore (vicino a VINL/VINR)</text>
+<text x="40" y="860" font-size="13" fill="#111" text-anchor="start" font-weight="bold">Note:</text>
+<text x="40" y="882" font-size="12.5" fill="#222" text-anchor="start">• Pin da scheda_progetto.md (29/11/2026): LED GPIO16/17/18/19, PCM1808 GPIO0 MCLK, 26 BCK, 25 LRCK, 33 DOUT; INMP441 GPIO14 SCK, 13 WS, 4 SD; pulsanti GPIO32/27/23.</text>
+<text x="40" y="902" font-size="12.5" fill="#222" text-anchor="start">• 74AHCT125 alimentato a 5 V: legge i 3,3 V dell'ESP32 e pilota i DIN a 5 V. Le 330 Ω subito dopo le uscite (1Y..4Y).</text>
+<text x="40" y="922" font-size="12.5" fill="#222" text-anchor="start">• GPIO0 = MCLK e anche pin di boot: se l'ESP32 non si programma, stacca il filo MCLK durante l'upload.</text>
+<text x="40" y="942" font-size="12.5" fill="#222" text-anchor="start">• Non usare GPIO2, 12, 15. WiFi e Bluetooth spenti nel firmware. LED MAI alimentati dal 5 V della DevKit o dalla USB.</text>
+<text x="40" y="962" font-size="12.5" fill="#222" text-anchor="start">• USB + alimentatore insieme: verifica il diodo sulla linea USB della DevKit; se manca, stacca il +5 V della millefori mentre programmi.</text>
+<text x="40" y="982" font-size="12.5" fill="#222" text-anchor="start">• L e R invertiti: SCAMBIA_LR_LIN / SCAMBIA_LR_MIC in config.h. Mappatura pannelli: tabella PANNELLI in config.h.</text>
+</svg>

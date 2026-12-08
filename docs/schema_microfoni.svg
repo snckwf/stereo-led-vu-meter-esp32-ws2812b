@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="842" viewBox="0 0 1400 842" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1400" height="842" fill="#ffffff"/>
+<text x="30" y="40" font-size="22" fill="#111" text-anchor="start" font-weight="bold">VU Meter Stereo — microfoni INMP441 (sorgente MIC, I2S1)</text>
+<text x="30" y="64" font-size="13" fill="#444" text-anchor="start">I due moduli sono collegati in parallelo sugli stessi fili SCK, WS e SD: il pin L/R decide il canale. Uno a ogni estremità del frontale (circa 28 cm tra i fori).</text>
+<rect x="30" y="78" width="26" height="6" rx="2" fill="#ff8c1a"/>
+<text x="62" y="86" font-size="12" fill="#333" text-anchor="start">3,3 V</text>
+<rect x="109.0" y="78" width="26" height="6" rx="2" fill="#111111"/>
+<text x="141.0" y="86" font-size="12" fill="#333" text-anchor="start">GND</text>
+<rect x="174.0" y="78" width="26" height="6" rx="2" fill="#8e44ad"/>
+<text x="206.0" y="86" font-size="12" fill="#333" text-anchor="start">I2S microfoni</text>
+<rect x="60" y="130" width="240" height="230" rx="7" fill="#eef3fb" stroke="#1f3a6e" stroke-width="1.6"/>
+<text x="180.0" y="150" font-size="13.5" fill="#1f3a6e" text-anchor="middle" font-weight="bold">ESP32</text>
+<text x="180.0" y="166" font-size="10.5" fill="#555" text-anchor="middle">(millefori, connettore 5 poli)</text>
+<circle cx="300" cy="180" r="4.5" fill="#1f3a6e"/>
+<text x="290" y="184" font-size="12" fill="#111" text-anchor="end">GPIO14</text>
+<circle cx="300" cy="220" r="4.5" fill="#1f3a6e"/>
+<text x="290" y="224" font-size="12" fill="#111" text-anchor="end">GPIO13</text>
+<circle cx="300" cy="260" r="4.5" fill="#1f3a6e"/>
+<text x="290" y="264" font-size="12" fill="#111" text-anchor="end">GPIO4</text>
+<circle cx="300" cy="300" r="4.5" fill="#1f3a6e"/>
+<text x="290" y="304" font-size="12" fill="#111" text-anchor="end">3V3</text>
+<circle cx="300" cy="340" r="4.5" fill="#1f3a6e"/>
+<text x="290" y="344" font-size="12" fill="#111" text-anchor="end">GND</text>
+<polyline points="300,180 500,180 500,365 1010,365" fill="none" stroke="#8e44ad" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="300,220 480,220 480,380 1054,380" fill="none" stroke="#8e44ad" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="300,260 460,260 460,395 1098,395" fill="none" stroke="#8e44ad" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="300,300 440,300 440,410 1142,410" fill="none" stroke="#ff8c1a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="300,340 420,340 420,425 1186,425" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="600" y="470" width="280" height="200" rx="7" fill="#f5eefa" stroke="#8e44ad" stroke-width="1.6"/>
+<text x="740.0" y="490" font-size="13.5" fill="#8e44ad" text-anchor="middle" font-weight="bold"></text>
+<circle cx="630" cy="470" r="4.5" fill="#8e44ad"/>
+<text x="630" y="490" font-size="11" fill="#111" text-anchor="middle">SCK</text>
+<polyline points="630,365 630,470" fill="none" stroke="#8e44ad" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="630" cy="365" r="4.5" fill="#8e44ad"/>
+<circle cx="674" cy="470" r="4.5" fill="#8e44ad"/>
+<text x="674" y="490" font-size="11" fill="#111" text-anchor="middle">WS</text>
+<polyline points="674,380 674,470" fill="none" stroke="#8e44ad" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="674" cy="380" r="4.5" fill="#8e44ad"/>
+<circle cx="718" cy="470" r="4.5" fill="#8e44ad"/>
+<text x="718" y="490" font-size="11" fill="#111" text-anchor="middle">SD</text>
+<polyline points="718,395 718,470" fill="none" stroke="#8e44ad" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="718" cy="395" r="4.5" fill="#8e44ad"/>
+<circle cx="762" cy="470" r="4.5" fill="#8e44ad"/>
+<text x="762" y="490" font-size="11" fill="#111" text-anchor="middle">VDD</text>
+<polyline points="762,410 762,470" fill="none" stroke="#ff8c1a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="762" cy="410" r="4.5" fill="#ff8c1a"/>
+<circle cx="806" cy="470" r="4.5" fill="#8e44ad"/>
+<text x="806" y="490" font-size="11" fill="#111" text-anchor="middle">GND</text>
+<polyline points="806,425 806,470" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="806" cy="425" r="4.5" fill="#111111"/>
+<circle cx="850" cy="470" r="4.5" fill="#8e44ad"/>
+<text x="850" y="490" font-size="11" fill="#111" text-anchor="middle">L/R</text>
+<polyline points="850,470 850,458" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="832.75" y="438" width="34.5" height="20" rx="4" fill="#111111"/>
+<text x="850" y="452.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">GND</text>
+<text x="740.0" y="522" font-size="13.5" fill="#8e44ad" text-anchor="middle" font-weight="bold">INMP441 SINISTRO</text>
+<text x="740.0" y="540" font-size="10.5" fill="#555" text-anchor="middle">(foro a sinistra guardando il fronte)</text>
+<text x="614" y="580" font-size="12" fill="#8e44ad" text-anchor="start" font-weight="bold">canale SINISTRO (L): L/R a GND</text>
+<text x="614" y="602" font-size="11" fill="#555" text-anchor="start">dietro 1 mm di gommapiuma forata,</text>
+<text x="614" y="618" font-size="11" fill="#555" text-anchor="start">chiuso dal ferma_microfono a incastro</text>
+<rect x="980" y="470" width="280" height="200" rx="7" fill="#f5eefa" stroke="#8e44ad" stroke-width="1.6"/>
+<text x="1120.0" y="490" font-size="13.5" fill="#8e44ad" text-anchor="middle" font-weight="bold"></text>
+<circle cx="1010" cy="470" r="4.5" fill="#8e44ad"/>
+<text x="1010" y="490" font-size="11" fill="#111" text-anchor="middle">SCK</text>
+<polyline points="1010,365 1010,470" fill="none" stroke="#8e44ad" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1054" cy="470" r="4.5" fill="#8e44ad"/>
+<text x="1054" y="490" font-size="11" fill="#111" text-anchor="middle">WS</text>
+<polyline points="1054,380 1054,470" fill="none" stroke="#8e44ad" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1098" cy="470" r="4.5" fill="#8e44ad"/>
+<text x="1098" y="490" font-size="11" fill="#111" text-anchor="middle">SD</text>
+<polyline points="1098,395 1098,470" fill="none" stroke="#8e44ad" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1142" cy="470" r="4.5" fill="#8e44ad"/>
+<text x="1142" y="490" font-size="11" fill="#111" text-anchor="middle">VDD</text>
+<polyline points="1142,410 1142,470" fill="none" stroke="#ff8c1a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1186" cy="470" r="4.5" fill="#8e44ad"/>
+<text x="1186" y="490" font-size="11" fill="#111" text-anchor="middle">GND</text>
+<polyline points="1186,425 1186,470" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1230" cy="470" r="4.5" fill="#8e44ad"/>
+<text x="1230" y="490" font-size="11" fill="#111" text-anchor="middle">L/R</text>
+<polyline points="1230,470 1230,458" fill="none" stroke="#ff8c1a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1212.75" y="438" width="34.5" height="20" rx="4" fill="#ff8c1a"/>
+<text x="1230" y="452.5" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">3V3</text>
+<text x="1120.0" y="522" font-size="13.5" fill="#8e44ad" text-anchor="middle" font-weight="bold">INMP441 DESTRO</text>
+<text x="1120.0" y="540" font-size="10.5" fill="#555" text-anchor="middle">(foro a destra guardando il fronte)</text>
+<text x="994" y="580" font-size="12" fill="#8e44ad" text-anchor="start" font-weight="bold">canale DESTRO (R): L/R a 3,3 V</text>
+<text x="994" y="602" font-size="11" fill="#555" text-anchor="start">dietro 1 mm di gommapiuma forata,</text>
+<text x="994" y="618" font-size="11" fill="#555" text-anchor="start">chiuso dal ferma_microfono a incastro</text>
+<text x="40" y="720" font-size="13" fill="#111" text-anchor="start" font-weight="bold">Note:</text>
+<text x="40" y="742" font-size="12.5" fill="#222" text-anchor="start">• Cavetti fino a circa 20 cm, intrecciati con il GND; tienili lontani dai fili 5 V dei pannelli.</text>
+<text x="40" y="762" font-size="12.5" fill="#222" text-anchor="start">• Alimentazione SOLO a 3,3 V (pin 3V3 dell'ESP32). Nessuna resistenza.</text>
+<text x="40" y="782" font-size="12.5" fill="#222" text-anchor="start">• Se L e R risultano invertiti: SCAMBIA_LR_MIC in config.h (oppure scambia i fili L/R dei due moduli).</text>
+<text x="40" y="802" font-size="12.5" fill="#222" text-anchor="start">• Sorgente MIC con il pulsante P3 SORG (sulla matrice compare "MIC"); dalla seriale: comando s.</text>
+</svg>
