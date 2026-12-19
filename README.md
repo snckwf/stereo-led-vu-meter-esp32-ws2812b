@@ -30,7 +30,7 @@ A 30 cm **stereo VU meter** with **four WS2812B 8×8 panels** side by side (a **
 | WS2812B 8×8 panel (65×65 mm) | 4 | one data line each, not chained |
 | PCM1808 I2S ADC module | 1 | stereo 24 bit, 48 kHz |
 | 74AHCT125 (DIP-14) + socket | 1 | 3.3 V → 5 V level shifter for the data lines |
-| INMP441 I2S microphone | 2 | ambient stereo input |
+| INMP441 I2S microphone (round module, 14 mm diameter, 2 mm thick) | 2 | ambient stereo input |
 | 12×12 tactile button with cap | 3 | MODE, THEME, SOURCE |
 | 5 V 5 A power supply (95×52×30 mm) | 1 | in the 230 V compartment |
 | 230 V panel socket + T1A fuse, KCD1-101 rocker switch | 1 | switch on the live wire |
@@ -81,7 +81,7 @@ Settings in `config.h`: panel table `PANNELLI` (GPIO, X/Y, rotation, serpentine)
 
 💡 **You don't need to know how to program: ask Claude.** Attach the firmware to a chat with Claude and ask for help compiling, uploading and fixing the panel table, one step at a time.
 
-Last modified: 08/12/2026
+Last modified: 19/12/2026
 
 ## License
 
