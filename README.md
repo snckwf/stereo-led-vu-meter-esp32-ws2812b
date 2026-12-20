@@ -38,6 +38,7 @@ A 30 cm **stereo VU meter** with **four WS2812B 8×8 panels** side by side (a **
 | Resistors 15 kΩ ×2, 10 kΩ ×2, 330 Ω ×4; capacitors 1000 µF, 100 nF ×3 | – | input divider, data line series resistors, decoupling |
 | M3 heat-set inserts / M3 screws | 21 / 21 | full list in the assembly guide |
 | PETG | ~360 g | whole enclosure (230 V inside: no PLA) |
+| TPU (95A) | ~1 g | 2 microphone gaskets (replace the 1 mm foam) |
 
 ## Wiring
 
@@ -56,14 +57,20 @@ Diagrams: [`docs/`](docs/). ⚠️ **230 V**: fuse and switch on the live wire, 
 
 300×85×85 mm, designed in FreeCAD with a parameter sheet, split into **five parts** (front, base, top, back with divider, 230 V cover) plus small parts. Every part prints in under 4.5 h, **no supports**; about 360 g of PETG and 16 h in total. Joints have a 2 mm lip so no LED light leaks through the seams.
 
-**Two-colour version** (e.g. Kobra 3 Max Combo): diffuser, microphone rings and button labels are **0.6 mm flush inlays** on the bed side, so the second colour is only in the first 3 layers. Import the `*_parte_*` files together as one multi-part object (already aligned). Single colour: `frontale.stl` and `coperchio.stl`.
+The STL files are split in two folders: pick the one for your printer.
+
+- **[`stl/single-colour/`](stl/single-colour/)**: every part for a single-colour printer (`frontale.stl` with the diffuser, `coperchio.stl` with engraved labels).
+- **[`stl/multi-colour/`](stl/multi-colour/)**: for a multi-colour printer (e.g. Kobra 3 Max with ACE Pro). **`frontale_multicolore.3mf`** and **`coperchio_multicolore.3mf`** are ready-made projects: one object each, parts already assigned, **filament 1 = black** (body), **filament 2 = white** (diffuser, 3 mm microphone rings, MODE/THEME/SOURCE labels). The white parts are **0.6 mm flush inlays** on the bed side, so the second colour is only in the first 3 layers. The 3MF files carry Kobra 3 Max 0.4 / 0.20 mm settings with PLA+; change printer and filament (e.g. PETG) as you like, then map filament 1 and 2 to your black and white spools. The separate `*_parte_*.stl` files are also there, already aligned, to import as one multi-part object.
+
+Both folders contain the same common parts:
 
 | File | Part |
 |---|---|
-| `frontale.stl` (or `frontale_parte_nera/diffusore/anelli_mic.stl`) | front with 32×8 pixel grid and diffuser |
-| `base.stl`, `coperchio.stl` (or `coperchio_parte_nera/scritte.stl`) | base, top with buttons |
-| `retro.stl`, `chiusura_230v.stl` | back with divider, 230 V cover |
+| `frontale.stl` / `frontale_multicolore.3mf` | front with 32×8 pixel grid and diffuser |
+| `coperchio.stl` / `coperchio_multicolore.3mf` | top with buttons and labels |
+| `base.stl`, `retro.stl`, `chiusura_230v.stl` | base, back with divider, 230 V cover |
 | `barretta_pannelli.stl` ×2, `ferma_microfono.stl` ×2 | panel clamps, microphone holders |
+| `guarnizione_microfono_tpu.stl` ×2 | **TPU** gasket between front and INMP441 (14 mm disc, 1 mm, 3 mm hole), replaces the foam |
 | `step/vu_meter_case.step` | full assembly |
 
 PETG, 0.20 mm layers, 3 perimeters, 15–20 % gyroid, no supports, 5 mm brim. The step-by-step **assembly guide** (15 steps from the 3D model, screws, diagrams, first power-on) is in [`docs/`](docs/) (in Italian: download it and open it in the browser).
