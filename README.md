@@ -7,7 +7,7 @@
 
 ![Stereo LED VU meter with ESP32](images/cover.png)
 
-> The enclosure is finished and checked in CAD (no collisions, assembly order verified, no supports needed) and the firmware compiles without errors, but the VU meter **has not been printed or tested on real hardware yet**. Images are renders and drawings. Photos, a video and any fixes will follow.
+> The enclosure is finished and checked in CAD (no collisions, assembly order verified, no supports needed) and the firmware compiles without errors. Images are renders and drawings.
 
 A 30 cm **stereo VU meter** with **four WS2812B 8×8 panels** side by side (a **32×8** pixel bar) behind a white diffuser printed together with the front. An **ESP32** reads the audio with a real **PCM1808** 24-bit I2S ADC from the RCA line output of a DAC (in my case a Raspberry Pi 4 with an ES9023 HiFi DAC), or with **two INMP441 I2S microphones** for ambient music. Power supply, 230 V socket and switch are inside the enclosure, in a closed compartment separated from the low-voltage electronics.
 
@@ -88,7 +88,7 @@ Settings in `config.h`: panel table `PANNELLI` (GPIO, X/Y, rotation, serpentine)
 
 💡 **You don't need to know how to program: ask Claude.** Attach the firmware to a chat with Claude and ask for help compiling, uploading and fixing the panel table, one step at a time.
 
-Last modified: 19/12/2026
+Last modified: 24/12/2026
 
 ## License
 
