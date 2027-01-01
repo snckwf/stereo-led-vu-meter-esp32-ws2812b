@@ -12,6 +12,8 @@ Parts list, costs, wiring, 3D parts, assembly and settings are all explained the
 
 **[stereo-vu-meter-esp32-electronics.zip](https://github.com/snckwf/stereo-led-vu-meter-esp32-ws2812b/raw/main/stereo-vu-meter-esp32-electronics.zip)** (0.2 MB): the Arduino sketch and the electronics, microphones and power supply diagrams.
 
+The same source code is in [code/stereo_vu_meter](code/stereo_vu_meter), compiled automatically on every change.
+
 The 3D parts, the assembly guide and the complete project are [in the article](https://www.emgi.it/en/2026/12/08/stereo-led-vu-meter-esp32-ws2812b/).
 
 **Hardware:** ESP32 DevKit, 4 WS2812B 8×8 panels, PCM1808 ADC, 2 INMP441 microphones, 74AHCT125, 5 V 5 A power supply.
