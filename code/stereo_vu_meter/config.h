@@ -51,7 +51,7 @@ constexpr uint32_t FRAME_US = 1000000UL / FPS_OBIETTIVO;
 //  Audio
 // ---------------------------------------------------------------------
 // LINE input: PCM1808 on I2S0 master (PCM1808 slave, FMT=0 I2S format, 24 bit in 32-bit slot)
-constexpr int PIN_LIN_MCLK = 0;          // SCKI 12.288 MHz = 256 x 48 kHz
+constexpr int PIN_LIN_MCLK = 0;          // SCKI: 24.576 MHz = 512 x 48 kHz (APLL), 12.288 MHz without APLL
 constexpr int PIN_LIN_BCK  = 26;
 constexpr int PIN_LIN_LRCK = 25;
 constexpr int PIN_LIN_DIN  = 33;

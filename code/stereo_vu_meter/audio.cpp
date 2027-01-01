@@ -2,13 +2,14 @@
 //  audio.cpp - audio task on core 0
 //
 //  - Two I2S master buses with the ESP-IDF i2s_std driver (included in the esp32 core):
-//      I2S0 = PCM1808 (MCLK 256 x 48 kHz su GPIO0, APLL), I2S1 = 2 x INMP441.
+//      I2S0 = PCM1808 (MCLK on GPIO0, APLL), I2S1 = 2 x INMP441.
 //    ONLY the channel of the active source is enabled.
 //  - 48 kHz, 24 bit in 32-bit slots, stereo. Each step reads 512 samples per channel;
 //    RMS and peak levels calculated on the last 1024 samples (sliding window).
 //  - DC removal (5 Hz high-pass), noise gate, slow auto-gain for each source.
-//  - arduinoFFT 1024 points, Hann window: L in the real part and R in the imaginary
-//    part, a single FFT gives both spectra. Only when needed (modes 13-24).
+//  - arduinoFFT 1024 points, Hann window: one FFT per channel, with the imaginary part
+//    at zero. (L and R cannot share one FFT: arduinoFFT 2.0.x does not reorder the
+//    imaginary input in the forward transform.) Only when needed (modes 13-24).
 // =====================================================================
 #include "audio.h"
 #include "rhythm.h"
@@ -118,7 +119,9 @@ bool creaCanaleLin() {
       .invert_flags = { .mclk_inv = false, .bclk_inv = false, .ws_inv = false },
     },
   };
-  sc.clk_cfg.mclk_multiple = I2S_MCLK_MULTIPLE_256;   // 12.288 MHz for the PCM1808
+  // With the APLL the ESP32 sends the APLL clock itself to GPIO0: the driver runs it at
+  // 2 x 12.288 = 24.576 MHz (512 fs). The PCM1808 in slave mode detects 256/384/512 fs by itself.
+  sc.clk_cfg.mclk_multiple = I2S_MCLK_MULTIPLE_256;
 #if SOC_I2S_SUPPORTS_APLL
   sc.clk_cfg.clk_src = I2S_CLK_SRC_APLL;              // accurate and clean MCLK
 #endif
@@ -167,29 +170,26 @@ void cambiaSorgente(uint8_t s) {
   ritmoAzzera();
 }
 
-void calcolaFFT(float gTot) {
-  // samples in chronological order, Hann window; L real, R imaginary
+// Power spectrum of one channel
+void spettroCanale(const float *anello, float *pot) {
+  // samples in chronological order, Hann window; the imaginary part must be zero
   int p = posAnello;
   for (int i = 0; i < BLOCCO; i++) {
     int j = (p + i) & (BLOCCO - 1);
-    vReal[i] = anelloL[j] * finestraHann[i];
-    vImag[i] = anelloR[j] * finestraHann[i];
+    vReal[i] = anello[j] * finestraHann[i];
+    vImag[i] = 0.0f;
   }
   fft.compute(FFTDirection::Forward);
 
-  // separation of the two real spectra; full-scale sine with Hann: |X| = N/4
+  // full-scale sine with Hann: |X| = N/4
   const float norm = 1.0f / ((BLOCCO / 4.0f) * (BLOCCO / 4.0f));
-  potL[0] = vReal[0] * vReal[0] * norm;
-  potR[0] = vImag[0] * vImag[0] * norm;
-  for (int k = 1; k <= BLOCCO / 2; k++) {
-    int n = BLOCCO - k;
-    float rk = vReal[k], ik = vImag[k];
-    float rn = vReal[n], in = vImag[n];
-    float aL = 0.5f * (rk + rn), bL = 0.5f * (ik - in);
-    float aR = 0.5f * (ik + in), bR = -0.5f * (rk - rn);
-    potL[k] = (aL * aL + bL * bL) * norm;
-    potR[k] = (aR * aR + bR * bR) * norm;
-  }
+  for (int k = 0; k <= BLOCCO / 2; k++)
+    pot[k] = (vReal[k] * vReal[k] + vImag[k] * vImag[k]) * norm;
+}
+
+void calcolaFFT(float gTot) {
+  spettroCanale(anelloL, potL);
+  spettroCanale(anelloR, potR);
 
   const float off = gTot + SPETTRO_OFFSET_DB;
   for (int b = 0; b < 32; b++) {

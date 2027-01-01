@@ -166,8 +166,8 @@ void ritmoAnalizza(float energia, bool sopraGate, uint32_t ms) {
     float e = -ultimo;   // ms - previous expected beat
     if (e > P * 0.5f) e -= P;
     if (fabsf(e) < P * 0.25f) prossimoBattito += 0.3f * e;
-  } else if (!stato.aggancio) {
-    // without a lock every hit is a beat
+  } else {
+    // without a lock every hit is a beat; the hit that starts the lock is a beat too
     emettiBattito(ms);
   }
 }

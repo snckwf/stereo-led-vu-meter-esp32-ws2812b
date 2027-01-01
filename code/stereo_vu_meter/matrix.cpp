@@ -90,15 +90,16 @@ bool calcolaMappa(int x, int y, uint8_t &linea, uint8_t &indice) {
 } // namespace
 
 void matriceInizia() {
-  // RMT only: FastLED 3.10 on the ESP32 also has a parallel I2S engine (higher priority for
-  // some chipsets) that would take I2S0/I2S1, already used by the audio. It is excluded here.
-  bool soloRmt = FastLED.setExclusiveDriver(fl::Bus::RMT);
-  Serial.printf("[LED] driver FastLED: %s\n", soloRmt ? "exclusive RMT (4 channels)" : "WARNING: RMT cannot be selected");
   // FastLED template: the pin must be a compile-time constant (from the table in config.h)
   FastLED.addLeds<WS2812B, PANNELLI[0].gpio, GRB>(linee[0], LED_PER_PANNELLO);
   FastLED.addLeds<WS2812B, PANNELLI[1].gpio, GRB>(linee[1], LED_PER_PANNELLO);
   FastLED.addLeds<WS2812B, PANNELLI[2].gpio, GRB>(linee[2], LED_PER_PANNELLO);
   FastLED.addLeds<WS2812B, PANNELLI[3].gpio, GRB>(linee[3], LED_PER_PANNELLO);
+  // RMT only: FastLED 3.10 on the ESP32 also has a parallel I2S engine (higher priority for
+  // some chipsets) that would take I2S0/I2S1, already used by the audio. It is excluded here.
+  // After addLeds: that is when FastLED registers the RMT driver (before, the call returns false).
+  bool soloRmt = FastLED.setExclusiveDriver(fl::Bus::RMT);
+  Serial.printf("[LED] driver FastLED: %s\n", soloRmt ? "exclusive RMT (4 channels)" : "WARNING: RMT cannot be selected");
   FastLED.setMaxPowerInVoltsAndMilliamps(LED_VOLT, LED_MAX_MA);
   FastLED.setDither(DISABLE_DITHER);   // no flicker at low levels
   FastLED.setBrightness(LIVELLI_LUM[LUM_DEFAULT]);

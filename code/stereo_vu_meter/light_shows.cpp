@@ -42,7 +42,7 @@ uint32_t msInizioShow = 0;
 // Beat phase 0..1 (stays at 1 if the next beat is late)
 float faseBattito(const DatiAudio &a, uint32_t ms) {
   float P = a.periodoMs > 50.0f ? a.periodoMs : 500.0f;
-  float f = (float)(ms - a.msUltimoBattito) / P;
+  float f = (float)(int32_t)(ms - a.msUltimoBattito) / P;   // signed: the beat may be newer than ms
   return f < 0.0f ? 0.0f : (f > 1.0f ? 1.0f : f);
 }
 
@@ -222,6 +222,7 @@ void gioco22(const DatiAudio &a, float dt) {
   const Livelli &v = livelli();
   float vel = (a.aggancio && a.bpm > 0.0f) ? a.bpm / 120.0f : 0.7f;
   tPlasma += dt * 0.06f * vel;
+  while (tPlasma >= 1536.0f) tPlasma -= 1536.0f;   // common period of t, t/2, t/3 and t*2: no jump
   uint16_t t = (uint16_t)tPlasma;
   uint8_t lum = (uint8_t)(35 + 220 * v.M);
   for (int x = 0; x < MATRICE_L; x++) {

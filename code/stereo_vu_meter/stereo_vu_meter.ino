@@ -8,7 +8,7 @@
 //  WIRING
 //  | Signal                          | ESP32  | Notes                                       |
 //  |---------------------------------|--------|---------------------------------------------|
-//  | PCM1808 SCKI (MCLK 12.288 MHz)  | GPIO0  | I2S0, 256 x 48 kHz                          |
+//  | PCM1808 SCKI (MCLK 24.576 MHz)  | GPIO0  | I2S0, APLL, 512 x 48 kHz; short wire        |
 //  | PCM1808 BCK                     | GPIO26 |                                             |
 //  | PCM1808 LRCK                    | GPIO25 |                                             |
 //  | PCM1808 DOUT                    | GPIO33 | I2S0 data input                             |
@@ -302,13 +302,16 @@ void loop() {
   msUltimoFrame = ms;
 
   audioLeggi(audio);
+  // millis() read AFTER the copy: the audio task may have written a time newer than ms,
+  // and ms - msUltimoSuono would wrap around (a false silence that also clears the peaks)
+  const uint32_t silenzio = millis() - audio.msUltimoSuono;
   livelliAggiorna(audio, dt);
   temiAggiorna(ms);
 
   uint8_t lum = LIVELLI_LUM[imp.luminosita];
   if (faseTest != TEST_NO) {
     disegnaTest(ms);
-  } else if (ms - audio.msUltimoSuono > SILENZIO_MS && !overlayAttivo(ms)) {
+  } else if (silenzio > SILENZIO_MS && !overlayAttivo(ms)) {
     // long silence: minimum brightness and light animation
     disegnaAttesa(ms);
     lum = LIVELLI_LUM[0];
