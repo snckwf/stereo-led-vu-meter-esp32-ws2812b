@@ -34,6 +34,8 @@ Button buttons[3] = {
 };
 uint32_t msCombo = 0;
 bool comboDone = false;
+// P1 or P2 held at start-up: the firmware ignores both until both are released
+bool waitRelease = false;
 
 void service(Button &b, uint32_t ms) {
   bool now = digitalRead(b.pin) == LOW;
@@ -54,7 +56,7 @@ void service(Button &b, uint32_t ms) {
     if (b.pressed) {
       b.msPressed = ms;
       b.longDone = false;
-      b.inCombo = false;
+      b.inCombo = waitRelease && b.longAction;     // P1 and P2 only
       Serial.printf("%-9s  PRESSED   (bounces %lu)\n", b.name, (unsigned long)bounces);
     } else {
       Serial.printf("%-9s  released  (bounces %lu) after %lu ms\n", b.name, (unsigned long)bounces,
@@ -70,6 +72,11 @@ void service(Button &b, uint32_t ms) {
 
 void serviceCombo(uint32_t ms) {
   Button &p1 = buttons[0], &p2 = buttons[1];
+  if (waitRelease) {
+    if (!p1.pressed && !p2.pressed) waitRelease = false;
+    msCombo = ms;
+    return;
+  }
   if (!(p1.pressed && p2.pressed)) {
     msCombo = ms;
     comboDone = false;
@@ -90,8 +97,12 @@ void setup() {
   Serial.println(F("Test 4: buttons. State at start-up:"));
   for (Button &b : buttons) {
     bool low = digitalRead(b.pin) == LOW;
+    b.raw = b.pressed = low;
+    b.msChange = b.msPressed = millis();
     Serial.printf("  %-9s GPIO%u  %s\n", b.name, b.pin, low ? "PRESSED or shorted to GND" : "free");
   }
+  waitRelease = buttons[0].pressed || buttons[1].pressed;
+  buttons[0].inCombo = buttons[1].inCombo = waitRelease;
 }
 
 void loop() {
